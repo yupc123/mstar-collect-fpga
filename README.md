@@ -4,8 +4,8 @@ English | [简体中文](README.zh-CN.md)
 
 An open-source 8-channel data acquisition reference design for Anlogic PH1 FPGAs: AD sampling → DDR buffering → gigabit Ethernet UDP output. Full RTL is open source, built with the Tang Dynasty IDE.
 
-> **Three ways to start, depending on your stage**
-> Build your own DAQ · Core board with the UDP bridge IP bundled · Evaluate with a ready-to-run kit
+> **Two ways to start, depending on your stage**
+> Build on the core board (UDP bridge IP bundled) ｜ Or take the ready-to-run kit
 > Core board ¥250 ｜ 8-channel acquisition kit ¥1500 — firmware pre-flashed, ready out of the box
 > 👉 **[Buy on Taobao](https://item.taobao.com/item.htm?id=1086034444384)**
 
@@ -19,13 +19,12 @@ Acquisition kit (core board + carrier board + 8-channel ADC):
 
 > Photo not loading? [View the full-size image on Gitee](https://gitee.com/mstar_ypc/mstar-collect-fpga/raw/master/hdl/product_main.png).
 
-### Three ways to start
+### Two ways to start
 
 | Your situation | Recommended | Price |
 |---|---|---|
-| Building your own DAQ: swap the ADC, change the analog front end, integrate into your product | **Core board** — FPGA + DDR + gigabit Ethernet as a minimal system, so you only focus on the analog front end and algorithms | ¥250 |
-| You don't want to write a protocol stack | **Core board with the UDP bridge IP bundled** — every core board ships with the Anlogic PH1 UDP bridge netlist plus the host DLL | ¥250 |
-| You want to evaluate before committing | **8-channel acquisition kit** — core board + carrier board + ADC + power + cable, produces waveforms out of the box | ¥1500 |
+| Building your own DAQ — swap the ADC, change the analog front end, integrate into your product — without writing a protocol stack yourself | **Core board with the UDP bridge IP bundled** — FPGA + DDR + gigabit Ethernet as a minimal system, plus the Anlogic PH1 UDP bridge netlist and host DLL, so you only focus on the analog front end and algorithms | ¥250 |
+| You want to evaluate first, or just get data out | **8-channel acquisition kit** — core board + carrier board + ADC + power + cable, produces waveforms out of the box | ¥1500 |
 
 ## Overview
 
