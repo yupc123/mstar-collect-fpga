@@ -2,7 +2,30 @@
 
 English | [简体中文](README.zh-CN.md)
 
-An open-source multi-channel data acquisition reference design for Anlogic PH1 FPGAs, built with the Tang Dynasty IDE.
+An open-source 8-channel data acquisition reference design for Anlogic PH1 FPGAs: AD sampling → DDR buffering → gigabit Ethernet UDP output. Full RTL is open source, built with the Tang Dynasty IDE.
+
+> **Need data today, not in six weeks?**
+> Core board from ¥250 ｜ 8-channel acquisition kit ¥1500 — firmware pre-flashed, ready out of the box
+> 👉 **[Buy on Taobao](https://item.taobao.com/item.htm?id=1086034444384)**
+
+## Gallery
+
+[![MStar Collect core board and acquisition kit](hdl/product_main.png)](https://item.taobao.com/item.htm?id=1086034444384)
+
+Acquisition kit (core board + carrier board + 8-channel ADC):
+
+[![Data acquisition board](hdl/collect_picture.png)](https://item.taobao.com/item.htm?id=1086034444384)
+
+> Photo not loading? [View the full-size image on Gitee](https://gitee.com/mstar_ypc/mstar-collect-fpga/raw/master/hdl/product_main.png).
+
+### Build it yourself, or buy the kit?
+
+| | Build from this repo | Buy the kit |
+|---|---|---|
+| Hardware | PCB design, fab, assembly — 2–3 weeks | In stock |
+| Firmware | Synthesize, flash, debug timing | Pre-flashed and verified |
+| Host software | Find or write your own | MStar Oscilloscope included |
+| Best for | Learning, customizing, integrating | Getting data the same day |
 
 ## Overview
 
@@ -14,11 +37,12 @@ This project targets an 8-channel AD data acquisition system. Sampled data is bu
 - **Trigger control**: external trigger input and output
 - **AXI Lite register interface**: host-configurable acquisition parameters
 
-## Hardware
+## Use Cases
 
-[![Data acquisition board](hdl/collect_picture.png)](https://magicstar.taobao.com/)
-
-> Photo not loading? [View the full-size image on Gitee](https://gitee.com/mstar_ypc/mstar-collect-fpga/raw/master/hdl/collect_picture.png).
+- Multi-channel signal acquisition and analysis
+- Vibration, acoustic and ultrasonic array testing
+- Power supply, motor and power-device waveform capture
+- Teaching labs and FPGA communication-protocol learning
 
 ## Related Projects
 
@@ -98,13 +122,21 @@ tand_udp/
 - Company: Hangzhou Magicstar Technology Co., Ltd.
 - Email: yupc123@qq.com
 - Phone: +86-13867435883
-- Taobao: https://magicstar.taobao.com/
+- Taobao: https://item.taobao.com/item.htm?id=1086034444384
 
 ## License
 
 Licensed under GPL-3.0-or-later. See the [LICENSE](LICENSE) file for details.
 
 ## Changelog
+
+### v1.2 (2026-11-27)
+- Baseline: timestamp IP kept private, `mstar_timestamp.v` excluded from this repository
+- `.gitignore` excludes the whole `hdl/time/` private directory
+
+### v1.1 (2026-11-17)
+- Baseline without time synchronization (state before PPS / three-point timestamp work)
+- Added public GitHub mirror and split README into English / Chinese
 
 ### v1.0 (2026-10-15)
 - Initial open-source release

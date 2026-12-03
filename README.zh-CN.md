@@ -2,7 +2,30 @@
 
 [English](README.md) | 简体中文
 
-基于安路科技 (Anlogic) PH1 FPGA 的多数据采集设备端 FPGA 工程，使用 Tang Dynasty IDE 开发。
+基于安路科技 (Anlogic) PH1 FPGA 的 8 通道数据采集参考设计：AD 采样 → DDR 缓存 → 千兆以太网 UDP 输出，全链路 RTL 开源，使用 Tang Dynasty IDE 开发。
+
+> **只想尽快拿到数据，不想自己打板、写驱动、调时序？**
+> 核心板 ¥250 起 ｜ 8 通道采集板 ¥1500 —— 已烧录固件，开箱即用
+> 👉 **[淘宝下单](https://item.taobao.com/item.htm?id=1086034444384)**
+
+## 效果与实物
+
+[![MStar Collect 核心板与采集板](hdl/product_main.png)](https://item.taobao.com/item.htm?id=1086034444384)
+
+采集板实物（核心板 + 底板 + 8 通道 ADC）：
+
+[![数据采集器实物](hdl/collect_picture.png)](https://item.taobao.com/item.htm?id=1086034444384)
+
+> 图片无法显示？[在 Gitee 查看主图原图](https://gitee.com/mstar_ypc/mstar-collect-fpga/raw/master/hdl/product_main.png)。
+
+### 自研还是买成品
+
+| 对比项 | 用本仓库自研 | 买成品板 |
+|---|---|---|
+| 硬件 | 画板、打样、贴片，2–3 周 | 现货 |
+| 固件 | 自己综合、烧录、调时序 | 已烧录并验证 |
+| 上位机 | 自己找或自己写 | 配套 MStar Oscilloscope |
+| 适用 | 想学、想改、要集成进自己的板子 | 想当天就出数据 |
 
 ## 功能概述
 
@@ -14,11 +37,12 @@
 - **触发控制**：支持外部触发信号输入/输出
 - **AXI Lite 寄存器接口**：上位机可通过 AXI Lite 总线配置采集参数
 
-## 实物照片
+## 应用场景
 
-[![数据采集器实物](hdl/collect_picture.png)](https://magicstar.taobao.com/)
-
-> 图片无法显示？[在 Gitee 查看原图](https://gitee.com/mstar_ypc/mstar-collect-fpga/raw/master/hdl/collect_picture.png)。
+- 多通道信号同步采集与分析
+- 振动、声学、超声阵列测试
+- 电源、电机、功率器件的波形记录
+- 高校教学实验与 FPGA 通信协议学习
 
 ## 相关项目
 
@@ -95,16 +119,24 @@ tand_udp/
 
 ## 联系方式
 
-- Company: Hangzhou Magicstar Technology Co., Ltd.
-- Email: yupc123@qq.com
-- Phone: +86-13867435883
-- Taobao: https://magicstar.taobao.com/
+- 公司：杭州幻智星科技有限公司
+- 邮箱：yupc123@qq.com
+- 电话：+86-13867435883
+- 淘宝：https://item.taobao.com/item.htm?id=1086034444384
 
 ## 许可证
 
 详见 [LICENSE](LICENSE) 文件。
 
 ## 更新日志
+
+### v1.2 (2026-11-27)
+- 工程基线：时间戳 IP 私有化，开源工程不包含 `mstar_timestamp.v` 及其改动
+- `.gitignore` 整体排除 `hdl/time/` 私有目录
+
+### v1.1 (2026-11-17)
+- 无时间同步基线版本（PPS 与三点时戳开发前的状态）
+- 新增 GitHub 公共镜像仓库并拆分双语 README
 
 ### v1.0 (2026-10-15)
 - 首次开源发布
