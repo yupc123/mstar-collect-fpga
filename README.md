@@ -26,6 +26,8 @@ Acquisition kit (core board + carrier board + 8-channel ADC):
 | Building your own DAQ — swap the ADC, change the analog front end, integrate into your product — without writing a protocol stack yourself | **Core board with the UDP bridge IP bundled** — FPGA + DDR + gigabit Ethernet as a minimal system, with the IP license signature pre-programmed on the board (no separate activation required); ships with the Anlogic PH1 UDP bridge netlist and host DLL, so you only focus on the analog front end and algorithms | ¥250 |
 | You want to evaluate first, or just get data out | **8-channel acquisition kit** — core board + carrier board + ADC + power + cable, produces waveforms out of the box | ¥1500 |
 
+> **Need the IP only?** The UDP bridge IP is also available for standalone licensing, portable to other FPGA platforms or into your own board — get in touch to discuss (contact details at the end).
+
 ## Overview
 
 This project targets an 8-channel AD data acquisition system. Sampled data is buffered in DDR through DMA and streamed to a host PC over gigabit Ethernet (RGMII) using UDP. Key features:
